@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planejamento de Atividades 2027 — Grupo Marcos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #F6F1E7;
+      --surface: #FFFDF8;
+      --surface-alt: #EFE8D8;
+      --border: #D6C7A9;
+      --vinho: #6E1E2B;
+      --dourado: #A87C2B;
+      --ink: #241F1C;
+      --muted: #5C524A;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-parchment);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow .vinho { color: var(--vinho); }
+    .eyebrow .dourado { color: var(--dourado); }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    h1 .vinho { color: var(--vinho); }
+    h1 .dourado { color: var(--dourado); }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .subtitle .dourado { color: var(--dourado); }
+    .subtitle .vinho { color: var(--vinho); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .search {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--dourado);
+      background: var(--surface);
+      color: var(--vinho);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: 'Cinzel', serif;
+      color: var(--vinho);
+      background: var(--surface-alt);
+      font-size: 0.85rem;
+    }
+
+    details.bloco {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .bloco-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .titulo-vinho { color: var(--vinho); }
+    .titulo-dourado { color: var(--dourado); }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .bloco-body {
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .bloco-body ul { padding-left: 20px; margin: 12px 0 0; }
+    .bloco-body li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">
+        <span class="vinho">Grupo Marcos</span> • <span class="dourado">Planejamento Anual</span>
+      </div>
+      <h1><span class="vinho">Planejamento de</span> <span class="dourado">Atividades</span></h1>
+      <p class="subtitle">
+        <span class="dourado">Frentes de Atuação, Prioridades e Dedicação</span> • <span class="vinho">2027</span>
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <input id="busca" class="search" type="search" placeholder="Filtrar frente, tema ou palavra-chave..." />
+      <button id="toggleAll" class="btn" type="button">Expandir / Recolher Tudo</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Frente de Atuação</th>
+            <th>Prioridade</th>
+            <th>Carga Semanal</th>
+            <th>Observações para a Agenda</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Grupo Marcos Academia</td><td>Máxima (central)</td><td>10h a 12h</td><td>Mapeamento, Trajetória dos Espíritos, Corpus de Kardec</td></tr>
+          <tr><td>2. Cursos: Sociedade do Futuro (+ Imagem da Luz)</td><td>Alta</td><td>6h a 8h (tendendo a 6h)</td><td>Coordenação, revisão e pós-exposição/páginas</td></tr>
+          <tr><td>3. Projeto Allan Kardec</td><td>Alta</td><td>2h a 3h</td><td>Pesquisa histórica e documental</td></tr>
+          <tr><td>4. Databases, Categorização e Frente Tecnológica</td><td>Estruturante</td><td>2h a 3h</td><td>Mais uso no início do ano; tendência de reduzir depois</td></tr>
+          <tr><td>5. Listas das Práticas Magnéticas</td><td>Recorrente</td><td>1h a 2h</td><td>Meta: automatizar e diminuir esse tempo</td></tr>
+          <tr><td>6. Conversa Familiar Aprofundada</td><td>Contínua / Alta</td><td>1h a 1,5h (+ mensal)</td><td>Exercício espiritual e anotações de manhã + encontro mensal</td></tr>
+          <tr><td>7. Práticas Regulares Fixas</td><td>Presença fixa</td><td>~4h20 a 5h</td><td>Seg + Ter (mediúnicas): 3h | Qua + Sex (magnéticas): 40 min–1h</td></tr>
+          <tr><td>8. Psicografia</td><td>Verificar</td><td>A definir</td><td>Avaliar adequação do ingresso e treino em 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <main id="blocos">
+      <details class="bloco" open>
+        <summary><span class="bloco-title titulo-vinho">I. Grupo Marcos Academia</span><span class="meta">Coordenação • Prioridade Máxima</span></summary>
+        <div class="bloco-body"><ul><li><strong>Objetivo:</strong> Conexão entre Espiritismo (Kardec) e produção acadêmica e cultural.</li><li><strong>1º Semestre:</strong> Mapeamento de temas, pensadores, universidades e núcleos de pesquisa.</li><li><strong>2º Semestre:</strong> Primeiras entregas, análise de textos e aulas mensais longas.</li><li><strong>Frentes Integradas:</strong> Trajetória dos Espíritos e Corpus de Kardec.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-dourado">II. Cursos: Sociedade do Futuro e Imagem da Luz</span><span class="meta">Participação Ativa • Alta</span></summary>
+        <div class="bloco-body"><ul><li><strong>Sociedade do Futuro:</strong> Revisão de conteúdo, prompts, páginas expandidas e cronograma.</li><li><strong>Imagem da Luz (2º Semestre):</strong> Estruturação e organização no mesmo padrão.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-vinho">III. Projeto Allan Kardec</span><span class="meta">Pesquisa • Alta</span></summary>
+        <div class="bloco-body"><ul><li><strong>Escopo:</strong> Pesquisa histórica e documental sobre infância, família, formação e contexto.</li><li><strong>Entregas:</strong> Linha do tempo contextualizada, textos periódicos e programas mensais no YouTube.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-dourado">IV. Databases, Categorização e Frente Tecnológica</span><span class="meta">Cocoordenação • Estruturante</span></summary>
+        <div class="bloco-body"><ul><li><strong>Curadoria:</strong> Bancos relacionais e taxonomia (Cristo, Sociedade do Futuro, Anjo Guardião, Magnetismo, Reencarnação).</li><li><strong>Tecnologia:</strong> IA, automações e padronização para livros, páginas interativas e apps.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-vinho">V. Listas das Práticas Magnéticas</span><span class="meta">Operação • Recorrente</span></summary>
+        <div class="bloco-body"><ul><li><strong>Escopo:</strong> Triagem dos pedidos de vibração, datas e distribuição entre magnetizadores.</li><li><strong>Ajustes 2027:</strong> Reestruturação de dias/datas e estudo de automação.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-dourado">VI. Conversa Familiar Aprofundada</span><span class="meta">Contínua / Alta</span></summary>
+        <div class="bloco-body"><ul><li><strong>Estrutura:</strong> Encontros periódicos combinados ao trabalho contínuo de transformação íntima.</li><li><strong>Foco:</strong> Mapa de autoconhecimento, compromissos, planejamento reencarnatório e anotações diárias/semanais.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-vinho">VII. Práticas Regulares Fixas</span><span class="meta">Presença Fixa • Semanal</span></summary>
+        <div class="bloco-body"><ul><li><strong>Segunda-feira:</strong> Reunião Mediúnica Específica (dinâmica a confirmar).</li><li><strong>Terça-feira:</strong> Reunião Mediúnica regular.</li><li><strong>Quarta e Sexta-feira:</strong> Práticas Magnéticas semanais.</li></ul></div>
+      </details>
+
+      <details class="bloco">
+        <summary><span class="bloco-title titulo-dourado">VIII. Psicografia</span><span class="meta">Avaliação • Verificar</span></summary>
+        <div class="bloco-body"><ul><li><strong>Escopo:</strong> Estudo e treino de psicografia em 2027.</li><li><strong>Adequação:</strong> Avaliar momento de entrada considerando conexão com o Anjo Guardião e trabalhos futuros.</li></ul></div>
+      </details>
+    </main>
+  </div>
+
+  <script>
+    const busca = document.getElementById('busca');
+    const blocos = Array.from(document.querySelectorAll('details.bloco'));
+    const toggleAll = document.getElementById('toggleAll');
+
+    busca.addEventListener('input', () => {
+      const q = busca.value.trim().toLowerCase();
+      blocos.forEach((el) => {
+        const match = el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+      });
+    });
+
+    toggleAll.addEventListener('click', () => {
+      const allOpen = blocos.every((el) => el.open);
+      blocos.forEach((el) => { el.open = !allOpen; });
+    });
+  </script>
+</body>
+</html>
